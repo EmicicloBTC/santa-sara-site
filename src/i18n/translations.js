@@ -343,8 +343,8 @@ const it = {
     "visionari-ii": {
       description:
         "Cratere terracotta neoclassico con figure greche che indossano visori VR. Ironia sospesa fra antico e contemporaneo, decoro a meandro greco. Pezzo unico, decorato a mano in atelier.",
-      dimensions: "h 30 cm · ø 32 cm",
-      price: "€ 520",
+      dimensions: "l 30,5 cm · h 23 cm",
+      price: "€ 525",
       cta: "Chiedi disponibilità",
     },
     messieur: {
@@ -749,8 +749,8 @@ const en = {
     "visionari-ii": {
       description:
         "Neoclassical terracotta krater featuring Greek figures wearing VR headsets. Suspended irony between ancient and contemporary, with a Greek meander border. One-of-a-kind, hand-painted in atelier.",
-      dimensions: "h 30 cm · ø 32 cm",
-      price: "€ 520",
+      dimensions: "w 30.5 cm · h 23 cm",
+      price: "€ 525",
       cta: "Check availability",
     },
     messieur: {
