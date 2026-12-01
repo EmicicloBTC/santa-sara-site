@@ -42,7 +42,7 @@ export const products = {
     title: "RALM",
     category: "Quadri",
     kind: "Pannello murale in ceramica dipinto a mano",
-    dimensions: "Su richiesta",
+    dimensions: "l 45 cm · h 60 cm",
     description:
       "Materiali: ceramica, smalti. Pannello murale dipinto a mano incorniciato da formelle smaltate viola melanzana lucido: iconografia sacra e spirito mediterraneo contemporaneo. Pezzo unico, decorato a mano in atelier.",
     price: "Su richiesta",

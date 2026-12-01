@@ -261,7 +261,7 @@ const it = {
     ralm: {
       description:
         "Materiali: ceramica, smalti. Pannello murale dipinto a mano incorniciato da formelle smaltate viola melanzana lucido: iconografia sacra e spirito mediterraneo contemporaneo. Pezzo unico, decorato a mano in atelier.",
-      dimensions: "Su richiesta",
+      dimensions: "l 45 cm · h 60 cm",
       price: "Su richiesta",
       cta: "Chiedi disponibilità",
     },
@@ -683,7 +683,7 @@ const en = {
     ralm: {
       description:
         "Materials: ceramic, glazes. Hand-painted ceramic wall panel framed in glossy aubergine tiles: sacred iconography meets contemporary Mediterranean spirit. One-of-a-kind, hand-painted in atelier.",
-      dimensions: "On request",
+      dimensions: "w 45 cm · h 60 cm",
       price: "On request",
       cta: "Check availability",
     },
