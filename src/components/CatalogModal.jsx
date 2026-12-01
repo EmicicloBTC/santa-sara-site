@@ -107,9 +107,9 @@ export function CatalogModal({ open, onClose, onOpenProduct }) {
           {/* Sfondo: scena 1 molto attenuata + velatura scura (leggibilità catalogo) */}
           <div className="pointer-events-none absolute inset-0 z-0">
             <picture className="block h-full w-full">
-              <source media="(max-width: 767px)" srcSet="/images/scenes/scene-1-mobile.png" />
+              <source media="(max-width: 767px)" srcSet="/images/scenes/scene-ralm-mobile.jpg" />
               <img
-                src="/images/scenes/scene-1.png"
+                src="/images/scenes/scene-ralm.jpg"
                 alt=""
                 aria-hidden
                 className="h-full w-full scale-105 object-cover object-center brightness-[0.38] saturate-[0.82]"

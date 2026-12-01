@@ -1,5 +1,5 @@
 /**
- * @typedef {"Vasi" | "Piatti" | "Palle" | "Misc"} ProductCategory
+ * @typedef {"Quadri" | "Vasi" | "Piatti" | "Palle" | "Misc"} ProductCategory
  *
  * @typedef {object} Product
  * @property {string} id            slug univoco usato dalle scene per i hotspot
@@ -37,6 +37,19 @@ import { mailtoLink } from "./site.js";
 
 /** @type {Record<string, Product>} */
 export const products = {
+  ralm: {
+    id: "ralm",
+    title: "RALM",
+    category: "Quadri",
+    kind: "Pannello murale in ceramica dipinto a mano",
+    dimensions: "Su richiesta",
+    description:
+      "Materiali: ceramica, smalti. Pannello murale dipinto a mano incorniciato da formelle smaltate viola melanzana lucido: iconografia sacra e spirito mediterraneo contemporaneo. Pezzo unico, decorato a mano in atelier.",
+    price: "Su richiesta",
+    cta: "Chiedi disponibilità",
+    ctaHref: mailtoLink("RALM — disponibilità"),
+    images: { slug: "quadri/ralm", count: 4, ext: "jpg" },
+  },
   florence: {
     id: "florence",
     title: "Florence",
@@ -373,7 +386,7 @@ export function productCover(product) {
 }
 
 /** Ordine di rendering delle categorie nel catalogo. */
-export const CATEGORY_ORDER = ["Vasi", "Piatti", "Palle", "Misc"];
+export const CATEGORY_ORDER = ["Quadri", "Vasi", "Piatti", "Palle", "Misc"];
 
 /** Sottosezioni del catalogo nella categoria Piatti. */
 export const PIATTI_CATALOG_SUBGROUPS = [

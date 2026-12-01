@@ -45,6 +45,31 @@
 /** @type {Scene[]} */
 export const scenes = [
   {
+    id: "scene-ralm",
+    title: "Palazzo · RALM",
+    image: "/images/scenes/scene-ralm.jpg",
+    imageMobile: "/images/scenes/scene-ralm-mobile.jpg",
+    video: { src: "/videos/scene-ralm.mp4" },
+    videoMobile: { src: "/videos/scene-ralm-mobile.mp4" },
+    alt: "Pannello ceramico RALM incorniciato da formelle viola lucido su parete ocra dorata illuminato da candele colorate",
+    hotspots: [
+      { productId: "ralm", x: 50, y: 49, r: 8 },
+    ],
+    hotspotsMobile: [
+      { productId: "ralm", x: 50, y: 48, r: 9 },
+    ],
+  },
+  {
+    id: "scene-ralm-focus",
+    type: "productFocus",
+    fit: "contain",
+    title: "RALM",
+    productId: "ralm",
+    productImageIndex: 1,
+    alt: "RALM — pannello murale in ceramica dipinto a mano con cornice di formelle viola melanzana",
+    hotspots: [],
+  },
+  {
     id: "scene-1",
     title: "Terrazza · Mare",
     image: "/images/scenes/scene-1.png",

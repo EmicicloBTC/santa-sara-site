@@ -65,6 +65,7 @@ const it = {
     linkShared: "Condiviso",
   },
   category: {
+    Quadri: "Quadri",
     Vasi: "Vasi",
     Piatti: "Piatti",
     Palle: "Palle",
@@ -99,6 +100,14 @@ const it = {
     writeUs: "scrivici qui",
   },
   scenes: {
+    "scene-ralm": {
+      title: "Palazzo · RALM",
+      alt: "Pannello ceramico RALM incorniciato da formelle viola lucido su parete ocra dorata illuminato da candele colorate",
+    },
+    "scene-ralm-focus": {
+      title: "RALM",
+      alt: "RALM — pannello murale in ceramica dipinto a mano con cornice di formelle viola melanzana",
+    },
     "scene-1": {
       title: "Terrazza · Mare",
       alt: "Terrazza affacciata sul mare con cachepot Visionari II sul muretto e vaso Dandy Land in primo piano",
@@ -249,6 +258,13 @@ const it = {
     },
   },
   products: {
+    ralm: {
+      description:
+        "Materiali: ceramica, smalti. Pannello murale dipinto a mano incorniciato da formelle smaltate viola melanzana lucido: iconografia sacra e spirito mediterraneo contemporaneo. Pezzo unico, decorato a mano in atelier.",
+      dimensions: "Su richiesta",
+      price: "Su richiesta",
+      cta: "Chiedi disponibilità",
+    },
     florence: {
       description:
         "Materiali: ceramica. Viola lucido, figure femminili, tensione classica. Pezzo unico, decorato a mano in atelier.",
@@ -471,6 +487,7 @@ const en = {
     linkShared: "Shared",
   },
   category: {
+    Quadri: "Wall Art",
     Vasi: "Vases",
     Piatti: "Plates",
     Palle: "Spheres",
@@ -505,6 +522,14 @@ const en = {
     writeUs: "contact us here",
   },
   scenes: {
+    "scene-ralm": {
+      title: "Palazzo · RALM",
+      alt: "RALM hand-painted ceramic wall panel framed in glossy aubergine tiles on a golden-ochre limewash wall lit by colorful candles",
+    },
+    "scene-ralm-focus": {
+      title: "RALM",
+      alt: "RALM — hand-painted ceramic wall panel with glossy aubergine tile border",
+    },
     "scene-1": {
       title: "Terrace · Sea",
       alt: "Seaside terrace with the Visionari II cachepot on the wall and the Dandy Land vase in the foreground",
@@ -655,6 +680,13 @@ const en = {
     },
   },
   products: {
+    ralm: {
+      description:
+        "Materials: ceramic, glazes. Hand-painted ceramic wall panel framed in glossy aubergine tiles: sacred iconography meets contemporary Mediterranean spirit. One-of-a-kind, hand-painted in atelier.",
+      dimensions: "On request",
+      price: "On request",
+      cta: "Check availability",
+    },
     florence: {
       description:
         "Materials: ceramic. Glossy purple, female figures, classical tension. One-of-a-kind, hand-painted in atelier.",

@@ -399,7 +399,10 @@ function SceneMedia({ scene, currentImage, currentVideo, playedVideos, onVideoEn
             setVideoEndedThisVisit(true);
             onVideoEnded();
           }}
-          className="absolute inset-0 h-full w-full object-cover"
+          className={
+            "absolute inset-0 h-full w-full object-cover transition-opacity duration-700" +
+            (videoEndedThisVisit ? " pointer-events-none opacity-0" : " opacity-100")
+          }
         />
       )}
     </>
@@ -414,6 +417,7 @@ function ProductFocusSlide({ scene, product, imageUrl, onOpen }) {
   const t = useT();
   const localized = useLocalizedProduct(product);
   const isSold = product.sold === true;
+  const isContain = scene.fit === "contain";
 
   useEffect(() => {
     if (imageUrl) preloadScene(imageUrl);
@@ -422,6 +426,15 @@ function ProductFocusSlide({ scene, product, imageUrl, onOpen }) {
   return (
     <>
       <div aria-hidden className="absolute inset-0 bg-[#14110f]" />
+      {isContain && imageUrl && (
+        <img
+          src={imageUrl}
+          alt=""
+          aria-hidden
+          draggable={false}
+          className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-55 blur-2xl brightness-95"
+        />
+      )}
       <button
         type="button"
         onClick={() => onOpen(product)}
@@ -431,12 +444,16 @@ function ProductFocusSlide({ scene, product, imageUrl, onOpen }) {
         {imageUrl ? (
           <motion.div
             className="absolute inset-0 will-change-transform"
-            initial={{ opacity: 0, scale: 1.05, x: "-1.5%" }}
-            animate={{
-              opacity: 1,
-              scale: [1.06, 1.14, 1.06],
-              x: ["-2.8%", "2.8%", "-2.8%"],
-            }}
+            initial={{ opacity: 0, scale: isContain ? 1.02 : 1.05, x: isContain ? "0%" : "-1.5%" }}
+            animate={
+              isContain
+                ? { opacity: 1, scale: [1.0, 1.035, 1.0] }
+                : {
+                    opacity: 1,
+                    scale: [1.06, 1.14, 1.06],
+                    x: ["-2.8%", "2.8%", "-2.8%"],
+                  }
+            }
             transition={{
               opacity: { duration: 1.1, ease: [0.22, 1, 0.36, 1] },
               scale: { duration: 24, ease: "easeInOut", repeat: Infinity, times: [0, 0.5, 1] },
@@ -449,7 +466,11 @@ function ProductFocusSlide({ scene, product, imageUrl, onOpen }) {
               draggable={false}
               decoding="async"
               loading="eager"
-              className="absolute inset-0 h-full w-full object-cover object-center"
+              className={
+                isContain
+                  ? "absolute inset-0 h-full w-full object-contain px-4 py-16 sm:py-12"
+                  : "absolute inset-0 h-full w-full object-cover object-center"
+              }
             />
           </motion.div>
         ) : (
