@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { uraniaStory } from "../data/urania.js";
 import { useLang, useT } from "../i18n/index.jsx";
 import { ChevronLeft, ChevronRight, Close } from "./icons.jsx";
 import "./OrnamentGallery.css";
@@ -108,6 +109,7 @@ export function OrnamentGallery({ scene, onOpen }) {
 export function OrnamentDetail({ ornament, onClose }) {
   const { lang } = useLang();
   const dialog = useRef(null);
+  const project = uraniaStory[lang];
 
   useEffect(() => {
     const element = dialog.current;
@@ -124,7 +126,7 @@ export function OrnamentDetail({ ornament, onClose }) {
       ref={dialog}
       className="ornament-detail"
       aria-labelledby="ornament-name"
-      aria-describedby="ornament-description"
+      aria-describedby="ornament-plate ornament-description"
       onCancel={(event) => {
         event.preventDefault();
         close();
@@ -140,7 +142,10 @@ export function OrnamentDetail({ ornament, onClose }) {
         </button>
         <img src={ornament.photo} width={900} height={900} alt={ornament.name} />
         <h2 id="ornament-name">{ornament.name}</h2>
-        <p id="ornament-description">{ornament.description[lang]}</p>
+        <p id="ornament-plate" className="ornament-plate">
+          {project.plate} {ornament.plate} · {project.collection}
+        </p>
+        <p id="ornament-description" className="ornament-story">{project.text}</p>
       </div>
     </dialog>
   );
