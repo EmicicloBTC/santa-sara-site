@@ -38,7 +38,7 @@ export const uraniaScene = {
       photo: "/images/urania/orione.webp",
       x: 11.413, y: 41.524, width: 6.087, height: 10.429,
       plate: 29,
-      sale: { url: etsyListing(4630624553), bundleOnly: true },
+      sale: { url: etsyListing(4630624553) },
     },
     {
       id: "acquario",
@@ -54,7 +54,7 @@ export const uraniaScene = {
       photo: "/images/urania/monoceros-e-canis-minor.webp",
       x: 19.891, y: 73.391, width: 6.304, height: 10.816,
       plate: 31,
-      sale: { url: etsyListing(4630622887), bundleOnly: true },
+      sale: { url: etsyListing(4630622887) },
     },
     {
       id: "perseo",
@@ -70,7 +70,7 @@ export const uraniaScene = {
       photo: "/images/urania/cassiopea.webp",
       x: 31.304, y: 41.138, width: 5.435, height: 9.27,
       plate: 3,
-      sale: { url: etsyListing(4630639142), bundleOnly: true },
+      sale: { url: etsyListing(4630639142) },
     },
     {
       id: "cancro",
@@ -86,7 +86,7 @@ export const uraniaScene = {
       photo: "/images/urania/ercole.webp",
       x: 36.957, y: 82.855, width: 6.304, height: 10.816,
       plate: 11,
-      sale: { url: etsyListing(4630637918), bundleOnly: true },
+      sale: { url: etsyListing(4630637918) },
     },
     {
       id: "toro",
@@ -102,7 +102,7 @@ export const uraniaScene = {
       photo: "/images/urania/auriga.webp",
       x: 42.935, y: 61.03, width: 6.087, height: 10.429,
       plate: 7,
-      sale: { url: etsyListing(4630627399), bundleOnly: true },
+      sale: { url: etsyListing(4630627399) },
     },
     {
       id: "cefeo",
@@ -110,7 +110,7 @@ export const uraniaScene = {
       photo: "/images/urania/cefeo.webp",
       x: 49.457, y: 73.777, width: 5.435, height: 9.657,
       plate: 4,
-      sale: { url: etsyListing(4644273779), bundleOnly: true },
+      sale: { url: etsyListing(4644273779) },
     },
     {
       id: "gemelli",
@@ -142,7 +142,7 @@ export const uraniaScene = {
       photo: "/images/urania/canis-major-e-lepus.webp",
       x: 65.87, y: 60.644, width: 6.304, height: 11.202,
       plate: 30,
-      sale: { url: etsyListing(4630626071), bundleOnly: true },
+      sale: { url: etsyListing(4630626071) },
     },
     {
       id: "aquila-e-antinoo",
@@ -150,7 +150,7 @@ export const uraniaScene = {
       photo: "/images/urania/aquila-e-antinoo.webp",
       x: 70, y: 29.356, width: 5, height: 8.498,
       plate: 13,
-      sale: { url: etsyListing(4644273247), bundleOnly: true },
+      sale: { url: etsyListing(4644273247) },
     },
     {
       id: "sagittario",
