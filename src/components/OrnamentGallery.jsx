@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { uraniaStory } from "../data/urania.js";
+import { mailtoLink } from "../data/site.js";
 import { useLang, useT } from "../i18n/index.jsx";
 import { ChevronLeft, ChevronRight, Close } from "./icons.jsx";
 import "./OrnamentGallery.css";
@@ -110,6 +111,9 @@ export function OrnamentDetail({ ornament, onClose }) {
   const { lang } = useLang();
   const dialog = useRef(null);
   const project = uraniaStory[lang];
+  const italian = lang === "it";
+  const listing = ornament.sale?.url;
+  const subject = `${ornament.name} · Urania’s Mirror`;
 
   useEffect(() => {
     const element = dialog.current;
@@ -146,6 +150,17 @@ export function OrnamentDetail({ ornament, onClose }) {
           {project.plate} {ornament.plate} · {project.collection}
         </p>
         <p id="ornament-description" className="ornament-story">{project.text}</p>
+        {ornament.sale?.sold ? (
+          <span className="ornament-sold">Sold out</span>
+        ) : listing ? (
+          <a className="ornament-buy" href={listing} target="_blank" rel="noopener noreferrer">
+            {italian ? "Acquista su Etsy" : "Buy on Etsy"}
+          </a>
+        ) : (
+          <a className="ornament-buy" href={mailtoLink(subject)}>
+            {italian ? "Chiedi disponibilità" : "Ask about availability"}
+          </a>
+        )}
       </div>
     </dialog>
   );
