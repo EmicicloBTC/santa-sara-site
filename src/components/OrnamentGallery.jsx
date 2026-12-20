@@ -1,0 +1,146 @@
+import { useEffect, useRef, useState } from "react";
+import { useLang, useT } from "../i18n/index.jsx";
+import { ChevronLeft, ChevronRight, Close } from "./icons.jsx";
+import "./OrnamentGallery.css";
+
+export function OrnamentGallery({ scene, onOpen }) {
+  const { lang } = useLang();
+  const t = useT();
+  const panorama = useRef(null);
+  const [edges, setEdges] = useState({ left: true, right: true });
+  const italian = lang === "it";
+
+  useEffect(() => {
+    const viewer = panorama.current;
+    function updateEdges() {
+      const left = viewer.scrollLeft < 2;
+      const right = viewer.scrollLeft + viewer.clientWidth >= viewer.scrollWidth - 2;
+      setEdges((current) => current.left === left && current.right === right ? current : { left, right });
+    }
+
+    updateEdges();
+    const observer = new ResizeObserver(updateEdges);
+    observer.observe(viewer);
+    observer.observe(viewer.firstElementChild);
+    viewer.addEventListener("scroll", updateEdges, { passive: true });
+    return () => {
+      observer.disconnect();
+      viewer.removeEventListener("scroll", updateEdges);
+    };
+  }, []);
+
+  function pan(direction) {
+    const viewer = panorama.current;
+    viewer.scrollBy({
+      left: direction * viewer.clientWidth * 0.8,
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    });
+  }
+
+  function handleKey(event) {
+    if (edges.left && edges.right) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    event.stopPropagation();
+    pan(event.key === "ArrowLeft" ? -1 : 1);
+  }
+
+  return (
+    <div className="ornament-gallery">
+      <div aria-hidden className="ornament-backdrop" style={{ backgroundImage: `url(${scene.image})` }} />
+      <div
+        ref={panorama}
+        className="ornament-panorama"
+        tabIndex={0}
+        role="region"
+        aria-label={scene.title}
+        onKeyDown={handleKey}
+      >
+        <div className="ornament-frame" style={{ aspectRatio: scene.width / scene.height }}>
+          <img
+            src={scene.image}
+            alt={scene.alt}
+            width={scene.width}
+            height={scene.height}
+            fetchPriority="high"
+            draggable={false}
+          />
+          {scene.ornaments.map((ornament, index) => (
+            <button
+              key={ornament.id}
+              type="button"
+              className="ornament-spot"
+              aria-haspopup="dialog"
+              aria-label={`${t.ui.openProductCard} ${ornament.name}`}
+              onClick={(event) => onOpen(index, event.currentTarget)}
+              style={{
+                left: `${ornament.x}%`,
+                top: `${ornament.y}%`,
+                width: `${ornament.width}%`,
+                height: `${ornament.height}%`,
+              }}
+            />
+          ))}
+        </div>
+      </div>
+      {!(edges.left && edges.right) && (
+        <div className="ornament-pan-controls">
+          <button type="button" disabled={edges.left} onClick={() => pan(-1)}
+            aria-label={italian ? "Scorri la foto a sinistra" : "Scroll the photograph left"}>
+            <ChevronLeft size={18} />
+          </button>
+          <button type="button" disabled={edges.right} onClick={() => pan(1)}
+            aria-label={italian ? "Scorri la foto a destra" : "Scroll the photograph right"}>
+            <ChevronRight size={18} />
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function OrnamentDetail({ ornaments, index, onChange, onClose }) {
+  const { lang } = useLang();
+  const dialog = useRef(null);
+  const ornament = ornaments[index];
+  const companion = ornament.companion == null ? null : ornaments[ornament.companion];
+
+  useEffect(() => {
+    const element = dialog.current;
+    if (!element.open) element.showModal();
+  }, []);
+
+  function close() {
+    dialog.current.close();
+    onClose();
+  }
+
+  return (
+    <dialog
+      ref={dialog}
+      className="ornament-detail"
+      aria-labelledby="ornament-name"
+      onCancel={(event) => {
+        event.preventDefault();
+        close();
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) close();
+      }}
+    >
+      <div className="ornament-detail-inner">
+        <button type="button" autoFocus className="ornament-close" onClick={close}
+          aria-label={lang === "it" ? "Chiudi" : "Close"}>
+          <Close size={20} />
+        </button>
+        <img key={ornament.id} src={ornament.photo} alt={ornament.name} />
+        <h2 id="ornament-name">{ornament.name}</h2>
+        {companion && (
+          <button type="button" className="ornament-companion" onClick={() => onChange(ornament.companion)}>
+            {lang === "it" ? "Vedi l’altra sfera" : "View the other ornament"} · {companion.name}
+          </button>
+        )}
+      </div>
+    </dialog>
+  );
+}

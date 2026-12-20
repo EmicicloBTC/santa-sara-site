@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { scenes } from "../data/scenes.js";
 import { products } from "../data/products.js";
 import { Stage } from "../components/Stage.jsx";
@@ -8,6 +8,7 @@ import { ProductModal } from "../components/ProductModal.jsx";
 import { InfoModal } from "../components/InfoModal.jsx";
 import { CatalogModal } from "../components/CatalogModal.jsx";
 import { ContactModal } from "../components/ContactModal.jsx";
+import { OrnamentDetail } from "../components/OrnamentGallery.jsx";
 import { useLang, useLocalizedScene } from "../i18n/index.jsx";
 import {
   findSceneIndexById,
@@ -39,10 +40,14 @@ export default function Landing() {
   const { lang } = useLang();
   const [sceneIndex, setSceneIndex] = useState(getInitialSceneIndex);
   const [openProduct, setOpenProduct] = useState(getInitialProduct);
+  const [openOrnament, setOpenOrnament] = useState(null);
+  const ornamentTrigger = useRef(null);
   const [infoOpen, setInfoOpen] = useState(false);
   const [catalogOpen, setCatalogOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
-  const [autoAdvance, setAutoAdvance] = useState(() => !getInitialProduct());
+  const [autoAdvance, setAutoAdvance] = useState(
+    () => !getInitialProduct() && scenes[getInitialSceneIndex()]?.type !== "ornamentGallery",
+  );
 
   const handleOpenProduct = useCallback(
     (product) => {
@@ -59,6 +64,18 @@ export default function Landing() {
     syncProductInUrl(null, lang);
   }, [lang]);
 
+  function showOrnament(index, button) {
+    ornamentTrigger.current = button;
+    setOpenOrnament(index);
+    setAutoAdvance(false);
+  }
+
+  function closeOrnament() {
+    setOpenOrnament(null);
+    ornamentTrigger.current?.focus({ preventScroll: true });
+    ornamentTrigger.current = null;
+  }
+
   const openContact = () => {
     setInfoOpen(false);
     setContactOpen(true);
@@ -74,7 +91,8 @@ export default function Landing() {
         sceneIndex={sceneIndex}
         onChangeScene={setSceneIndex}
         onOpenProduct={handleOpenProduct}
-        sceneNavLocked={!!openProduct || infoOpen || catalogOpen || contactOpen}
+        onOpenOrnament={showOrnament}
+        sceneNavLocked={!!openProduct || openOrnament !== null || infoOpen || catalogOpen || contactOpen}
         autoAdvance={autoAdvance}
       />
       <Header
@@ -96,6 +114,14 @@ export default function Landing() {
         onOpenProduct={handleOpenProduct}
       />
       <ProductModal product={openProduct} onClose={closeProduct} />
+      {openOrnament !== null && scene.ornaments && (
+        <OrnamentDetail
+          ornaments={scene.ornaments}
+          index={openOrnament}
+          onChange={setOpenOrnament}
+          onClose={closeOrnament}
+        />
+      )}
       <InfoModal open={infoOpen} onClose={() => setInfoOpen(false)} onOpenContact={openContact} />
       <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
     </main>

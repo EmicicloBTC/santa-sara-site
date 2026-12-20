@@ -1,3 +1,5 @@
+import { uraniaScene } from "./urania.js";
+
 /**
  * Le scene sono le "pagine" della landing: ognuna è una foto fullscreen
  * con prodotti in vendita posizionati come hotspot interattivi.
@@ -29,12 +31,16 @@
  * @property {{ src: string, poster?: string }} [videoMobile]
  *   Variante mobile (verticale) del video. Se non c'è, su telefono viene
  *   usato `video`.
- * @property {"productFocus"} [type]
- *   Scena intermedia: mostra un prodotto a tutto schermo, cliccabile.
+ * @property {"productFocus" | "ornamentGallery"} [type]
+ *   Scena intermedia di un prodotto oppure vetrina panoramica delle sfere.
  * @property {string} [productId]
  *   Prodotto da mostrare (richiesto se type === "productFocus").
  * @property {number} [productImageIndex]
  *   Indice foto prodotto (1-based). Default 1.
+ * @property {number} [width] Larghezza della fotografia panoramica.
+ * @property {number} [height] Altezza della fotografia panoramica.
+ * @property {{ id: string, name: string, photo: string, x: number, y: number, width: number, height: number, companion?: number }[]} [ornaments]
+ *   Sfere cliccabili della vetrina, con dimensioni e posizione in percentuale sulla fotografia.
  *
  * Per posizionare i hotspot facilmente attiva l'editor: premi "E" (o "?") sulla
  * landing e clicca sopra il prodotto. In alto a destra appare la riga da
@@ -44,6 +50,7 @@
 
 /** @type {Scene[]} */
 export const scenes = [
+  uraniaScene,
   {
     id: "scene-ralm",
     title: "Palazzo · RALM",

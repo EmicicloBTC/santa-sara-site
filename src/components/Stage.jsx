@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useIsPresent } from "framer-motion";
 import { productImages, products } from "../data/products.js";
 import { Hotspot } from "./Hotspot.jsx";
 import { HotspotEditor } from "./HotspotEditor.jsx";
+import { OrnamentGallery } from "./OrnamentGallery.jsx";
 import { ChevronLeft, ChevronRight } from "./icons.jsx";
 import { useT, useLocalizedProduct, useLocalizedScene } from "../i18n/index.jsx";
 
@@ -82,6 +83,7 @@ export function Stage({
   sceneIndex,
   onChangeScene,
   onOpenProduct,
+  onOpenOrnament,
   sceneNavLocked = false,
   autoAdvance = false,
 }) {
@@ -89,6 +91,7 @@ export function Stage({
   const scene = scenes[sceneIndex];
   const localizedScene = useLocalizedScene(scene);
   const isProductFocus = scene.type === "productFocus";
+  const isOrnamentGallery = scene.type === "ornamentGallery";
   const focusProduct = isProductFocus ? products[scene.productId] : null;
   const focusImage = isProductFocus ? getProductFocusImage(scene) : "";
   const sceneCount = scenes.length;
@@ -105,6 +108,7 @@ export function Stage({
 
   const isMobile =
     viewOverride === "mobile" ? true : viewOverride === "desktop" ? false : detectedMobile;
+  const navPosition = isOrnamentGallery && isMobile ? "bottom-16" : "top-1/2 -translate-y-1/2";
 
   // sceglie immagine + hotspot in base al device, con fallback intelligente:
   // se manca la foto mobile usiamo la desktop e (di conseguenza) i suoi hotspot
@@ -227,14 +231,16 @@ export function Stage({
       <AnimatePresence initial={false}>
         <SceneLayer
           key={`${scene.id}-${isMobile ? "m" : "d"}`}
-          drag={sceneCount > 1 ? "x" : false}
+          drag={sceneCount > 1 && !isOrnamentGallery ? "x" : false}
           onDragEnd={(_, info) => {
             if (info.offset.x < -SWIPE_THRESHOLD) go(1, true);
             else if (info.offset.x > SWIPE_THRESHOLD) go(-1, true);
           }}
         >
           <div ref={imgRef} className="relative h-full w-full select-none">
-            {isProductFocus && focusProduct ? (
+            {isOrnamentGallery ? (
+              <OrnamentGallery scene={localizedScene} onOpen={onOpenOrnament} />
+            ) : isProductFocus && focusProduct ? (
               <ProductFocusSlide
                 scene={localizedScene}
                 product={focusProduct}
@@ -282,7 +288,7 @@ export function Stage({
             <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/35 to-transparent" />
             <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/40 to-transparent" />
 
-            {!isProductFocus && (
+            {!isProductFocus && !isOrnamentGallery && (
               <HotspotEditor
                 enabled={editor && editorAllowed}
                 sceneId={scene.id}
@@ -305,7 +311,7 @@ export function Stage({
             type="button"
             aria-label={t.ui.prevScene}
             onClick={() => go(-1, true)}
-            className="scene-nav-btn absolute left-3 top-1/2 z-30 -translate-y-1/2 sm:left-6"
+            className={`scene-nav-btn absolute left-3 z-30 sm:left-6 ${navPosition}`}
           >
             <ChevronLeft size={22} />
           </button>
@@ -313,7 +319,7 @@ export function Stage({
             type="button"
             aria-label={t.ui.nextScene}
             onClick={() => go(1, true)}
-            className="scene-nav-btn absolute right-3 top-1/2 z-30 -translate-y-1/2 sm:right-6"
+            className={`scene-nav-btn absolute right-3 z-30 sm:right-6 ${navPosition}`}
           >
             <ChevronRight size={22} />
           </button>

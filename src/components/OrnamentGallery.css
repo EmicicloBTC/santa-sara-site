@@ -1,0 +1,98 @@
+.ornament-gallery {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  background: #211a15;
+}
+
+.ornament-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-size: cover;
+  background-position: center;
+  filter: blur(26px) brightness(.42);
+  transform: scale(1.12);
+  pointer-events: none;
+}
+
+.ornament-panorama {
+  width: min(calc(100vw - 106px), calc(max(260px, 100dvh - 124px) * 1.7778));
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #9f7b55 #201913;
+}
+
+.ornament-frame { position: relative; }
+.ornament-frame > img { display: block; width: 100%; height: auto; }
+
+.ornament-spot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  min-width: 42px;
+  min-height: 42px;
+  background: transparent;
+  transition: box-shadow .18s ease, background-color .18s ease;
+}
+
+.ornament-spot:hover, .ornament-spot:focus-visible {
+  outline: 1px solid #fff0cfcc;
+  outline-offset: 3px;
+  background-color: #fff0cf16;
+  box-shadow: 0 0 16px #f4d8a666;
+}
+
+.ornament-pan-controls { display: none; }
+.ornament-detail {
+  margin: auto;
+  width: min(94vw, 600px);
+  max-height: 92dvh;
+  overflow-y: auto;
+  border: 1px solid #aa8a6c85;
+  border-radius: 10px;
+  color: #f5ebdc;
+  background: #241e19;
+  box-shadow: 0 20px 70px #100a07b8;
+}
+.ornament-detail::backdrop { background: #170f0cd6; backdrop-filter: blur(7px); }
+.ornament-detail-inner { position: relative; padding: 14px; display: grid; justify-items: center; }
+.ornament-detail img { max-width: 100%; max-height: 68dvh; object-fit: contain; border-radius: 4px; }
+.ornament-detail h2 { margin: 10px 0 2px; font: 26px/1.3 Georgia, serif; text-align: center; }
+.ornament-companion { display: block; min-height: 44px; padding: 8px; text-decoration: underline; text-underline-offset: .25em; }
+.ornament-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #fff0cf88;
+  background: #241e19e8;
+}
+
+@media (max-width: 767px), (orientation: portrait) {
+  .ornament-panorama { width: 100%; touch-action: pan-x; }
+  .ornament-frame { min-width: 795px; }
+  .ornament-pan-controls { position: absolute; bottom: 65px; left: 50%; display: flex; gap: 12px; transform: translateX(-50%); }
+  .ornament-pan-controls button {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border-radius: 50%;
+    color: #faf4e9;
+    background: #271f17c9;
+    border: 1px solid #fff0cf77;
+  }
+  .ornament-pan-controls button:disabled { opacity: .35; cursor: default; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ornament-spot { transition: none; }
+}

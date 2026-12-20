@@ -100,6 +100,10 @@ const it = {
     writeUs: "scrivici qui",
   },
   scenes: {
+    "urania-mirror": {
+      title: "Urania’s Mirror",
+      alt: "Venti sfere di ceramica dipinte a mano, sospese a un ramo accanto al camino",
+    },
     "scene-ralm": {
       title: "Palazzo · RALM",
       alt: "Pannello ceramico RALM incorniciato da formelle viola lucido su parete ocra dorata illuminato da candele colorate",
@@ -522,6 +526,10 @@ const en = {
     writeUs: "contact us here",
   },
   scenes: {
+    "urania-mirror": {
+      title: "Urania’s Mirror",
+      alt: "Twenty hand-painted ceramic ornaments hanging from a branch beside a fireplace",
+    },
     "scene-ralm": {
       title: "Palazzo · RALM",
       alt: "RALM hand-painted ceramic wall panel framed in glossy aubergine tiles on a golden-ochre limewash wall lit by colorful candles",
