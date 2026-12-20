@@ -186,3 +186,37 @@ export const uraniaScene = {
     },
   ],
 };
+
+function branchOrnaments(positions) {
+  return ["auriga", "acquario", "drago"].map((id, index) => {
+    const [x, y, width, height] = positions[index];
+    return { ...uraniaScene.ornaments.find((ornament) => ornament.id === id), x, y, width, height };
+  });
+}
+
+export const uraniaBranchScene = {
+  id: "urania-mirror-ramo",
+  type: "ornamentGallery",
+  purchaseLinks: true,
+  title: "Urania’s Mirror · Il ramo",
+  image: "/images/scenes/urania-mirror-ramo.webp",
+  imageMobile: "/images/scenes/urania-mirror-ramo-mobile.webp",
+  width: 1672,
+  height: 941,
+  alt: "Auriga, Acquario e Drago appesi a un ramo con fili di perline",
+  hotspots: [],
+  ornaments: branchOrnaments([
+    [27.28, 44.6, 17.4, 30.5],
+    [44.46, 73, 17.4, 30.1],
+    [63.37, 48.65, 16.7, 28.8],
+  ]),
+  portrait: {
+    width: 941,
+    height: 1672,
+    ornaments: branchOrnaments([
+      [24.49, 37.54, 27.8, 15.4],
+      [48.78, 55.91, 29, 15.9],
+      [75.92, 43.97, 27.3, 15],
+    ]),
+  },
+};

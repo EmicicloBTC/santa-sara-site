@@ -1,4 +1,4 @@
-import { uraniaScene } from "./urania.js";
+import { uraniaBranchScene, uraniaScene } from "./urania.js";
 
 /**
  * Le scene sono le "pagine" della landing: ognuna è una foto fullscreen
@@ -39,8 +39,10 @@ import { uraniaScene } from "./urania.js";
  *   Indice foto prodotto (1-based). Default 1.
  * @property {number} [width] Larghezza della fotografia panoramica.
  * @property {number} [height] Altezza della fotografia panoramica.
+ * @property {boolean} [purchaseLinks] Apre l’annuncio al clic e adatta tutta la fotografia allo schermo.
  * @property {{ id: string, name: string, photo: string, x: number, y: number, width: number, height: number, plate: number, sale?: { url?: string, sold?: boolean } }[]} [ornaments]
  *   Sfere cliccabili della vetrina, con dimensioni e posizione in percentuale sulla fotografia.
+ * @property {{ width: number, height: number, ornaments: Scene["ornaments"] }} [portrait] Misure e posizioni della vetrina verticale.
  *
  * Per posizionare i hotspot facilmente attiva l'editor: premi "E" (o "?") sulla
  * landing e clicca sopra il prodotto. In alto a destra appare la riga da
@@ -51,6 +53,7 @@ import { uraniaScene } from "./urania.js";
 /** @type {Scene[]} */
 export const scenes = [
   uraniaScene,
+  uraniaBranchScene,
   {
     id: "scene-ralm",
     title: "Palazzo · RALM",

@@ -4,6 +4,7 @@
   display: grid;
   place-items: center;
   isolation: isolate;
+  overflow: clip;
   background: #211a15;
 }
 
@@ -19,7 +20,7 @@
 }
 
 .ornament-panorama {
-  width: min(calc(100vw - 106px), calc(max(260px, 100dvh - 124px) * 1.7778));
+  width: min(calc(100vw - 106px), calc(max(260px, 100dvh - 124px) * var(--ornament-aspect)));
   overflow: auto hidden;
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
@@ -123,6 +124,11 @@
 @media (max-width: 767px), (orientation: portrait) {
   .ornament-panorama { width: 100%; touch-action: pan-x; }
   .ornament-frame { min-width: 795px; }
+  .ornament-panorama-fit {
+    width: min(100%, calc(max(200px, 100dvh - 124px) * var(--ornament-aspect)));
+    touch-action: manipulation;
+  }
+  .ornament-panorama-fit .ornament-frame { min-width: 0; }
   .ornament-pan-controls { position: absolute; bottom: 65px; left: 50%; display: flex; gap: 12px; transform: translateX(-50%); }
   .ornament-pan-controls button {
     display: grid;

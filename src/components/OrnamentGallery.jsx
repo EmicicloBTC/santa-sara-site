@@ -5,13 +5,15 @@ import { useLang, useT } from "../i18n/index.jsx";
 import { ChevronLeft, ChevronRight, Close } from "./icons.jsx";
 import "./OrnamentGallery.css";
 
-export function OrnamentGallery({ scene, onOpen }) {
+export function OrnamentGallery({ scene, onOpen, mobile }) {
   const { lang } = useLang();
   const t = useT();
   const panorama = useRef(null);
   const [edges, setEdges] = useState({ left: true, right: true });
   const [imageReady, setImageReady] = useState(false);
   const italian = lang === "it";
+  const { width, height, ornaments } = mobile && scene.portrait ? scene.portrait : scene;
+  const image = mobile ? scene.imageMobile : scene.image;
 
   useEffect(() => {
     const viewer = panorama.current;
@@ -49,11 +51,11 @@ export function OrnamentGallery({ scene, onOpen }) {
   }
 
   return (
-    <div className="ornament-gallery">
-      <div aria-hidden className="ornament-backdrop" style={{ backgroundImage: `url(${scene.image})` }} />
+    <div className="ornament-gallery" style={{ "--ornament-aspect": width / height }}>
+      <div aria-hidden className="ornament-backdrop" style={{ backgroundImage: `url(${image})` }} />
       <div
         ref={panorama}
-        className="ornament-panorama"
+        className={`ornament-panorama${scene.purchaseLinks ? " ornament-panorama-fit" : ""}`}
         tabIndex={0}
         role="region"
         aria-label={scene.title}
@@ -61,34 +63,52 @@ export function OrnamentGallery({ scene, onOpen }) {
       >
         <div
           className={`ornament-frame${imageReady ? " ornament-image-ready" : ""}`}
-          style={{ aspectRatio: scene.width / scene.height }}
+          style={{ aspectRatio: width / height }}
         >
           <img
-            src={scene.image}
+            src={image}
             alt={scene.alt}
-            width={scene.width}
-            height={scene.height}
+            width={width}
+            height={height}
             fetchPriority="high"
             draggable={false}
             onLoad={() => setImageReady(true)}
           />
-          {scene.ornaments.map((ornament, index) => (
-            <button
-              key={ornament.id}
-              type="button"
-              className="ornament-spot"
-              disabled={!imageReady}
-              aria-haspopup="dialog"
-              aria-label={`${t.ui.openProductCard} ${ornament.name}`}
-              onClick={(event) => onOpen(index, event.currentTarget)}
-              style={{
-                left: `${ornament.x}%`,
-                top: `${ornament.y}%`,
-                width: `${ornament.width}%`,
-                height: `${ornament.height}%`,
-              }}
-            />
-          ))}
+          {ornaments.map((ornament, index) => {
+            const position = {
+              left: `${ornament.x}%`,
+              top: `${ornament.y}%`,
+              width: `${ornament.width}%`,
+              height: `${ornament.height}%`,
+            };
+            const listing = scene.purchaseLinks && !ornament.sale?.sold && ornament.sale?.url;
+            if (listing) {
+              return (
+                <a
+                  key={ornament.id}
+                  className="ornament-spot"
+                  style={position}
+                  href={imageReady ? listing : undefined}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  draggable={false}
+                  aria-label={`${italian ? "Acquista" : "Buy"} ${ornament.name}`}
+                />
+              );
+            }
+            return (
+              <button
+                key={ornament.id}
+                type="button"
+                className="ornament-spot"
+                style={position}
+                disabled={!imageReady}
+                aria-haspopup="dialog"
+                aria-label={`${t.ui.openProductCard} ${ornament.name}`}
+                onClick={(event) => onOpen(index, event.currentTarget)}
+              />
+            );
+          })}
         </div>
       </div>
       {!(edges.left && edges.right) && (

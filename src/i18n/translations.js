@@ -104,6 +104,10 @@ const it = {
       title: "Urania’s Mirror",
       alt: "Venti sfere di ceramica dipinte a mano, sospese a un ramo accanto al camino",
     },
+    "urania-mirror-ramo": {
+      title: "Urania’s Mirror · Il ramo",
+      alt: "Auriga, Acquario e Drago appesi a un ramo con fili di perline",
+    },
     "scene-ralm": {
       title: "Palazzo · RALM",
       alt: "Pannello ceramico RALM incorniciato da formelle viola lucido su parete ocra dorata illuminato da candele colorate",
@@ -529,6 +533,10 @@ const en = {
     "urania-mirror": {
       title: "Urania’s Mirror",
       alt: "Twenty hand-painted ceramic ornaments hanging from a branch beside a fireplace",
+    },
+    "urania-mirror-ramo": {
+      title: "Urania’s Mirror · The branch",
+      alt: "Auriga, Aquarius and Draco hanging from a branch on beaded cords",
     },
     "scene-ralm": {
       title: "Palazzo · RALM",

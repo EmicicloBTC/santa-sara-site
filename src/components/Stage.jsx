@@ -227,7 +227,10 @@ export function Stage({
   }
 
   return (
-    <div className="absolute inset-0 overflow-hidden bg-stone-950" onClick={handleStageClick}>
+    <div
+      className={`absolute inset-0 bg-stone-950 ${isOrnamentGallery ? "overflow-clip" : "overflow-hidden"}`}
+      onClick={handleStageClick}
+    >
       <AnimatePresence initial={false}>
         <SceneLayer
           key={`${scene.id}-${isMobile ? "m" : "d"}`}
@@ -239,7 +242,7 @@ export function Stage({
         >
           <div ref={imgRef} className="relative h-full w-full select-none">
             {isOrnamentGallery ? (
-              <OrnamentGallery scene={localizedScene} onOpen={onOpenOrnament} />
+              <OrnamentGallery scene={localizedScene} onOpen={onOpenOrnament} mobile={useMobileVariant} />
             ) : isProductFocus && focusProduct ? (
               <ProductFocusSlide
                 scene={localizedScene}
