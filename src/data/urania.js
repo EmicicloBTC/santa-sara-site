@@ -208,7 +208,7 @@ export const uraniaBranchScene = {
   ornaments: branchOrnaments([
     [27.28, 44.6, 17.4, 30.5],
     [44.46, 73, 17.4, 30.1],
-    [63.37, 48.65, 16.7, 28.8],
+    [63.37, 51.75, 16.7, 28.8],
   ]),
   portrait: {
     width: 941,
