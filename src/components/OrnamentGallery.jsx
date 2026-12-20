@@ -57,7 +57,10 @@ export function OrnamentGallery({ scene, onOpen }) {
         aria-label={scene.title}
         onKeyDown={handleKey}
       >
-        <div className="ornament-frame" style={{ aspectRatio: scene.width / scene.height }}>
+        <div
+          className={`ornament-frame${imageReady ? " ornament-image-ready" : ""}`}
+          style={{ aspectRatio: scene.width / scene.height }}
+        >
           <img
             src={scene.image}
             alt={scene.alt}
@@ -65,7 +68,6 @@ export function OrnamentGallery({ scene, onOpen }) {
             height={scene.height}
             fetchPriority="high"
             draggable={false}
-            className={imageReady ? "ornament-image-ready" : undefined}
             onLoad={() => setImageReady(true)}
           />
           {scene.ornaments.map((ornament, index) => (

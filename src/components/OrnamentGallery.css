@@ -26,13 +26,16 @@
   scrollbar-color: #9f7b55 #201913;
 }
 
-.ornament-frame { position: relative; }
-.ornament-frame > img { display: block; width: 100%; height: auto; opacity: 0; }
-.ornament-frame > .ornament-image-ready { opacity: 1; animation: ornament-entrance .75s ease-out both; }
+.ornament-frame { position: relative; opacity: 0; }
+.ornament-frame > img { display: block; width: 100%; height: auto; }
+.ornament-frame.ornament-image-ready {
+  opacity: 1;
+  animation: ornament-entrance 1.1s cubic-bezier(.22, 1, .36, 1) both;
+}
 
 @keyframes ornament-entrance {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from { opacity: 0; transform: scale(.94); }
+  to { opacity: 1; transform: scale(1); }
 }
 
 .ornament-spot {
@@ -100,6 +103,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ornament-frame > .ornament-image-ready { animation: none; }
+  .ornament-frame.ornament-image-ready { animation: none; }
   .ornament-spot { transition: none; }
 }

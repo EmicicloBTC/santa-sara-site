@@ -14,8 +14,8 @@ export const uraniaScene = {
       photo: "/images/urania/ariete.webp",
       x: 6.63, y: 56.202, width: 6.087, height: 10.429,
       description: {
-        it: "L’ariete dal vello ocra e dalle corna dorate è circondato da piccoli segni celesti.",
-        en: "An ochre ram with golden horns is surrounded by tiny celestial markings.",
+        it: "Sara riprende l’Ariete delle carte celesti di Urania’s Mirror e lo dipinge a mano sulla ceramica, con corna dorate e piccoli segni stellari.",
+        en: "Sara revisits the ram from the Urania’s Mirror constellation cards, hand-painting it on ceramic with golden horns and tiny star markings.",
       },
     },
     {
@@ -24,8 +24,8 @@ export const uraniaScene = {
       photo: "/images/urania/orione.webp",
       x: 11.413, y: 41.524, width: 6.087, height: 10.429,
       description: {
-        it: "Il cacciatore Orione veste di giallo intenso, tra stelle nere e tocchi di rosso.",
-        en: "Orion the hunter wears vivid yellow, among black stars and touches of red.",
+        it: "Il cacciatore di Urania’s Mirror passa dalla carta alla ceramica. I punti neri restano visibili sulla figura dipinta, come nella carta usata per riconoscere la costellazione.",
+        en: "The hunter from Urania’s Mirror moves from paper to ceramic. Black dots still mark the stars on the painted figure, just as on the original chart.",
       },
     },
     {
@@ -34,8 +34,8 @@ export const uraniaScene = {
       photo: "/images/urania/acquario.webp",
       x: 19.239, y: 24.721, width: 5.652, height: 9.657,
       description: {
-        it: "Da un’anfora gialla scorre l’acqua, accanto a una figura avvolta in un drappo rosso.",
-        en: "Water pours from a yellow jar beside a figure draped in red.",
+        it: "Nel progetto Urania’s Mirror, Sara riprende le figure delle carte celesti ottocentesche. Su questa sfera l’acqua dell’anfora gialla segue la curva della ceramica.",
+        en: "For Urania’s Mirror, Sara revisits the figures in nineteenth-century star charts. Here, water from a yellow jar follows the curve of the ceramic.",
       },
     },
     {
@@ -44,8 +44,8 @@ export const uraniaScene = {
       photo: "/images/urania/monoceros-e-canis-minor.webp",
       x: 19.891, y: 73.391, width: 6.304, height: 10.816,
       description: {
-        it: "Un unicorno bianco dalla criniera dorata corre su un fondo azzurro.",
-        en: "A white unicorn with a golden mane gallops across a pale blue ground.",
+        it: "Una stessa carta di Urania’s Mirror riuniva l’Unicorno e il Cane Minore. Sara riprende quella scena sulla ceramica, con la criniera dorata ben visibile sul fondo azzurro.",
+        en: "One Urania’s Mirror card brought the Unicorn and the Little Dog together. Sara reinterprets the scene in ceramic, with a golden mane against pale blue.",
       },
     },
     {
@@ -54,8 +54,8 @@ export const uraniaScene = {
       photo: "/images/urania/perseo.webp",
       x: 23.913, y: 54.657, width: 5.87, height: 10.043,
       description: {
-        it: "Perseo impugna la lama ricurva, tra dettagli gialli e blu.",
-        en: "Perseus raises a curved blade amid yellow and blue details.",
+        it: "La lama ricurva di Perseo viene dalle illustrazioni di Urania’s Mirror. Sara la dipinge sulla sfera lasciando visibili le stelle che, sulla carta, aiutavano a riconoscere la costellazione.",
+        en: "Perseus’s curved blade comes from the illustrations in Urania’s Mirror. Sara paints it on the ornament, keeping the stars that helped readers recognise the constellation.",
       },
     },
     {
@@ -64,8 +64,8 @@ export const uraniaScene = {
       photo: "/images/urania/cassiopea.webp",
       x: 31.304, y: 41.138, width: 5.435, height: 9.27,
       description: {
-        it: "Cassiopea siede su un trono dorato, con un drappo verde tra le mani.",
-        en: "Cassiopeia sits on a golden throne with green fabric in her hands.",
+        it: "Il trono di Cassiopea arriva dalle carte ottocentesche di Urania’s Mirror. Sulla sfera la figura occupa il primo piano, mentre i segni della mappa affiorano sul fondo azzurro.",
+        en: "Cassiopeia’s throne comes from the nineteenth-century cards of Urania’s Mirror. The figure sits in the foreground, with marks from the chart visible against the blue.",
       },
     },
     {
@@ -74,8 +74,8 @@ export const uraniaScene = {
       photo: "/images/urania/cancro.webp",
       x: 31.413, y: 69.721, width: 5.217, height: 9.27,
       description: {
-        it: "Un granchio arancione distende le chele tra piccole stelle nere.",
-        en: "An orange crab extends its claws among tiny black stars.",
+        it: "Per Urania’s Mirror, Sara ha ridipinto il granchio delle antiche carte stellari in un arancio acceso. Le piccole stelle nere mantengono leggibile il legame con la costellazione.",
+        en: "For Urania’s Mirror, Sara repaints the crab from the old star charts in bright orange. Tiny black stars preserve its link with the constellation.",
       },
     },
     {
@@ -84,8 +84,8 @@ export const uraniaScene = {
       photo: "/images/urania/ercole.webp",
       x: 36.957, y: 82.855, width: 6.304, height: 10.816,
       description: {
-        it: "La figura di Ercole è dipinta nei toni della terra, con piccole stelle nere.",
-        en: "Hercules is painted in earthy tones, with tiny black stars.",
+        it: "L’Ercole delle carte di Urania’s Mirror diventa un decoro da osservare girando la sfera. La figura e le stelle dipinte proseguono sulla ceramica curva.",
+        en: "The Hercules of the Urania’s Mirror cards becomes a design you discover by turning the ornament. The painted figure and stars continue around the curved ceramic.",
       },
     },
     {
@@ -94,8 +94,8 @@ export const uraniaScene = {
       photo: "/images/urania/toro.webp",
       x: 42.065, y: 28.777, width: 6.087, height: 10.429,
       description: {
-        it: "Un toro scuro dalle lunghe corna spicca sulla ceramica chiara.",
-        en: "A dark bull with long horns stands out against the pale ceramic.",
+        it: "Sara riprende il Toro di Urania’s Mirror e lo dipinge in toni scuri sulla ceramica chiara. Tra le corna restano visibili le stelle della carta celeste.",
+        en: "Sara revisits the bull from Urania’s Mirror in dark tones on pale ceramic. Between its horns, the stars from the old chart remain visible.",
       },
     },
     {
@@ -104,8 +104,8 @@ export const uraniaScene = {
       photo: "/images/urania/auriga.webp",
       x: 42.935, y: 61.03, width: 6.087, height: 10.429,
       description: {
-        it: "Auriga tiene una capretta tra le braccia, avvolto in un mantello rosso su fondo azzurro.",
-        en: "Auriga holds a little goat, his red cloak set against a blue ground.",
+        it: "La capretta in braccio ad Auriga è uno dei dettagli delle carte di Urania’s Mirror. Sara la conserva nella versione dipinta a mano, sul fondo azzurro della sfera.",
+        en: "The little goat carried by Auriga is a detail from the Urania’s Mirror cards. Sara keeps it in her hand-painted version against the ornament’s pale blue ground.",
       },
     },
     {
@@ -114,8 +114,8 @@ export const uraniaScene = {
       photo: "/images/urania/cefeo.webp",
       x: 49.457, y: 73.777, width: 5.435, height: 9.657,
       description: {
-        it: "Cefeo alza lo scettro dorato. Il manto rosso ricade su un drappo verde.",
-        en: "Cepheus raises his golden sceptre, his red cloak falling over a green drape.",
+        it: "Nella carta di Urania’s Mirror, Cefeo si riconosce dalla corona e dallo scettro. Sara riprende entrambi sulla ceramica, tra il manto rosso e i segni delle stelle.",
+        en: "On the Urania’s Mirror card, Cepheus is recognisable by his crown and sceptre. Sara carries both onto the ceramic, among red drapery and star markings.",
       },
     },
     {
@@ -124,8 +124,8 @@ export const uraniaScene = {
       photo: "/images/urania/gemelli.webp",
       x: 52.609, y: 20.858, width: 5.87, height: 10.429,
       description: {
-        it: "Due figure dai drappi intrecciati nei toni dell’ocra e del rosso rappresentano i Gemelli.",
-        en: "Two figures with intertwined ochre and red drapery represent Gemini.",
+        it: "I Gemelli riprendono una delle carte stellari ottocentesche di Urania’s Mirror. Le due figure cambiano prospettiva quando si gira la sfera e si segue il disegno sulla ceramica.",
+        en: "Gemini draws on a nineteenth-century Urania’s Mirror star chart. As you turn the ornament, the two figures shift in perspective along the painted ceramic.",
       },
     },
     {
@@ -134,8 +134,8 @@ export const uraniaScene = {
       photo: "/images/urania/andromeda.webp",
       x: 54.348, y: 51.374, width: 5.435, height: 9.657,
       description: {
-        it: "Andromeda solleva le braccia, con un abito arancio e rosso su fondo azzurro.",
-        en: "Andromeda lifts her arms, wearing orange and red against a blue ground.",
+        it: "Andromeda è tratta dalle illustrazioni celesti di Urania’s Mirror. Sul fondo azzurro, Sara dipinge il drappo arancio e lascia affiorare i piccoli segni della mappa.",
+        en: "Andromeda comes from the celestial illustrations of Urania’s Mirror. On the blue ground, Sara paints orange drapery and leaves the tiny marks from the chart visible.",
       },
     },
     {
@@ -144,8 +144,8 @@ export const uraniaScene = {
       photo: "/images/urania/vergine.webp",
       x: 60.761, y: 35.73, width: 6.087, height: 10.816,
       description: {
-        it: "La figura della Vergine indossa un abito rosso, con dettagli verdi e piccole stelle.",
-        en: "Virgo wears a red gown, with green details and tiny stars.",
+        it: "Le vesti rosse e verdi della Vergine accompagnano il passaggio dalla carta di Urania’s Mirror alla ceramica. Le stelle dipinte restano visibili attorno alla figura.",
+        en: "Virgo’s red and green robes carry the figure from the Urania’s Mirror chart onto ceramic. Painted stars remain visible around her.",
       },
     },
     {
@@ -154,8 +154,8 @@ export const uraniaScene = {
       photo: "/images/urania/canis-major-e-lepus.webp",
       x: 65.87, y: 60.644, width: 6.304, height: 11.202,
       description: {
-        it: "Un levriero scuro con un collare dorato attraversa il fondo chiaro.",
-        en: "A dark greyhound with a golden collar crosses the pale ground.",
+        it: "Le figure del Cane Maggiore e della Lepre erano riunite su una carta di Urania’s Mirror. Sara le riprende sulla ceramica, con il levriero scuro in primo piano.",
+        en: "The Great Dog and the Hare shared a card in Urania’s Mirror. Sara revisits them on ceramic, placing the dark greyhound in the foreground.",
       },
     },
     {
@@ -164,8 +164,8 @@ export const uraniaScene = {
       photo: "/images/urania/aquila-e-antinoo.webp",
       x: 70, y: 29.356, width: 5, height: 8.498,
       description: {
-        it: "Un’aquila dalle ali spiegate sovrasta Antinoo, che tiene arco e frecce.",
-        en: "An eagle with outstretched wings soars above Antinous, who holds a bow and arrows.",
+        it: "L’Aquila e Antinoo vengono da una tavola di Urania’s Mirror. Sara dipinge sulla sfera l’uccello ad ali spiegate e la figura con l’arco, riprendendo la scena della carta.",
+        en: "The Eagle and Antinous come from a Urania’s Mirror chart. Sara reinterprets the scene on the ornament, painting the bird with wings spread above the archer.",
       },
     },
     {
@@ -174,8 +174,8 @@ export const uraniaScene = {
       photo: "/images/urania/sagittario.webp",
       x: 75.652, y: 45.773, width: 6.087, height: 10.429,
       description: {
-        it: "Il centauro arciere è dipinto nei toni della terra, con un mantello giallo.",
-        en: "The centaur archer is painted in earthy tones with a yellow cloak.",
+        it: "Dalle carte di Urania’s Mirror, il centauro arciere passa alla ceramica. Il mantello giallo accompagna la figura mentre il disegno gira attorno alla sfera.",
+        en: "The centaur archer travels from the Urania’s Mirror cards to ceramic. A yellow cloak follows the figure as the design wraps around the ornament.",
       },
     },
     {
@@ -184,8 +184,8 @@ export const uraniaScene = {
       photo: "/images/urania/drago.webp",
       x: 82.935, y: 34.571, width: 5, height: 8.498,
       description: {
-        it: "Il Drago avvolge le sue spire verdi e si staglia sulla ceramica avorio.",
-        en: "The Dragon’s green coils stand out against ivory ceramic.",
+        it: "Sulle carte celesti di Urania’s Mirror il Drago si snoda tra le stelle. Sara adatta le spire al profilo tondo della sfera, in verde su avorio.",
+        en: "In the Urania’s Mirror constellation cards, the Dragon winds between the stars. Sara fits its green coils to the round ornament on an ivory ground.",
       },
     },
     {
@@ -194,8 +194,8 @@ export const uraniaScene = {
       photo: "/images/urania/scorpione.webp",
       x: 86.739, y: 62.189, width: 5.217, height: 8.498,
       description: {
-        it: "Lo scorpione verde scuro alza le chele, con la coda ricurva tra le stelle.",
-        en: "A dark green scorpion raises its claws, its tail curling among the stars.",
+        it: "Per il progetto Urania’s Mirror, Sara reinterpreta lo Scorpione delle carte stellari ottocentesche. La coda verde scuro si curva sulla ceramica, tra piccole stelle dipinte.",
+        en: "For Urania’s Mirror, Sara reinterprets the Scorpion of the nineteenth-century star charts. Its dark green tail curls across the ceramic among hand-painted stars.",
       },
     },
     {
@@ -204,8 +204,8 @@ export const uraniaScene = {
       photo: "/images/urania/capricorno.webp",
       x: 90.761, y: 49.442, width: 5.87, height: 10.043,
       description: {
-        it: "Corna curve e dettagli giallo oro caratterizzano la figura del Capricorno.",
-        en: "Curved horns and golden-yellow details give Capricorn its distinctive look.",
+        it: "Il Capricorno riprende una figura delle carte di Urania’s Mirror. Le corna e i dettagli dorati portano sulla ceramica i tratti che lo rendono riconoscibile nella mappa celeste.",
+        en: "Capricorn revisits a figure from the Urania’s Mirror cards. Curved horns and golden details carry the features that make it recognisable on the star chart into ceramic.",
       },
     },
   ],
