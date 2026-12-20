@@ -116,9 +116,7 @@ export default function Landing() {
       <ProductModal product={openProduct} onClose={closeProduct} />
       {openOrnament !== null && scene.ornaments && (
         <OrnamentDetail
-          ornaments={scene.ornaments}
-          index={openOrnament}
-          onChange={setOpenOrnament}
+          ornament={scene.ornaments[openOrnament]}
           onClose={closeOrnament}
         />
       )}

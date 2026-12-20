@@ -27,7 +27,13 @@
 }
 
 .ornament-frame { position: relative; }
-.ornament-frame > img { display: block; width: 100%; height: auto; }
+.ornament-frame > img { display: block; width: 100%; height: auto; opacity: 0; }
+.ornament-frame > .ornament-image-ready { opacity: 1; animation: ornament-entrance .75s ease-out both; }
+
+@keyframes ornament-entrance {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 
 .ornament-spot {
   position: absolute;
@@ -60,9 +66,9 @@
 }
 .ornament-detail::backdrop { background: #170f0cd6; backdrop-filter: blur(7px); }
 .ornament-detail-inner { position: relative; padding: 14px; display: grid; justify-items: center; }
-.ornament-detail img { max-width: 100%; max-height: 68dvh; object-fit: contain; border-radius: 4px; }
+.ornament-detail img { width: min(100%, 66dvh); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
 .ornament-detail h2 { margin: 10px 0 2px; font: 26px/1.3 Georgia, serif; text-align: center; }
-.ornament-companion { display: block; min-height: 44px; padding: 8px; text-decoration: underline; text-underline-offset: .25em; }
+.ornament-detail p { max-width: 34ch; margin: 4px 0 2px; color: #e4d3bf; font: 15px/1.5 Georgia, serif; text-align: center; }
 .ornament-close {
   position: absolute;
   top: 20px;
@@ -94,5 +100,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ornament-frame > .ornament-image-ready { animation: none; }
   .ornament-spot { transition: none; }
 }

@@ -8,6 +8,7 @@ export function OrnamentGallery({ scene, onOpen }) {
   const t = useT();
   const panorama = useRef(null);
   const [edges, setEdges] = useState({ left: true, right: true });
+  const [imageReady, setImageReady] = useState(false);
   const italian = lang === "it";
 
   useEffect(() => {
@@ -64,12 +65,15 @@ export function OrnamentGallery({ scene, onOpen }) {
             height={scene.height}
             fetchPriority="high"
             draggable={false}
+            className={imageReady ? "ornament-image-ready" : undefined}
+            onLoad={() => setImageReady(true)}
           />
           {scene.ornaments.map((ornament, index) => (
             <button
               key={ornament.id}
               type="button"
               className="ornament-spot"
+              disabled={!imageReady}
               aria-haspopup="dialog"
               aria-label={`${t.ui.openProductCard} ${ornament.name}`}
               onClick={(event) => onOpen(index, event.currentTarget)}
@@ -99,11 +103,9 @@ export function OrnamentGallery({ scene, onOpen }) {
   );
 }
 
-export function OrnamentDetail({ ornaments, index, onChange, onClose }) {
+export function OrnamentDetail({ ornament, onClose }) {
   const { lang } = useLang();
   const dialog = useRef(null);
-  const ornament = ornaments[index];
-  const companion = ornament.companion == null ? null : ornaments[ornament.companion];
 
   useEffect(() => {
     const element = dialog.current;
@@ -120,6 +122,7 @@ export function OrnamentDetail({ ornaments, index, onChange, onClose }) {
       ref={dialog}
       className="ornament-detail"
       aria-labelledby="ornament-name"
+      aria-describedby="ornament-description"
       onCancel={(event) => {
         event.preventDefault();
         close();
@@ -133,13 +136,9 @@ export function OrnamentDetail({ ornaments, index, onChange, onClose }) {
           aria-label={lang === "it" ? "Chiudi" : "Close"}>
           <Close size={20} />
         </button>
-        <img key={ornament.id} src={ornament.photo} alt={ornament.name} />
+        <img src={ornament.photo} width={900} height={900} alt={ornament.name} />
         <h2 id="ornament-name">{ornament.name}</h2>
-        {companion && (
-          <button type="button" className="ornament-companion" onClick={() => onChange(ornament.companion)}>
-            {lang === "it" ? "Vedi l’altra sfera" : "View the other ornament"} · {companion.name}
-          </button>
-        )}
+        <p id="ornament-description">{ornament.description[lang]}</p>
       </div>
     </dialog>
   );

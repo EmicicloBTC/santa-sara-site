@@ -39,7 +39,7 @@ import { uraniaScene } from "./urania.js";
  *   Indice foto prodotto (1-based). Default 1.
  * @property {number} [width] Larghezza della fotografia panoramica.
  * @property {number} [height] Altezza della fotografia panoramica.
- * @property {{ id: string, name: string, photo: string, x: number, y: number, width: number, height: number, companion?: number }[]} [ornaments]
+ * @property {{ id: string, name: string, photo: string, x: number, y: number, width: number, height: number, description: { it: string, en: string } }[]} [ornaments]
  *   Sfere cliccabili della vetrina, con dimensioni e posizione in percentuale sulla fotografia.
  *
  * Per posizionare i hotspot facilmente attiva l'editor: premi "E" (o "?") sulla
