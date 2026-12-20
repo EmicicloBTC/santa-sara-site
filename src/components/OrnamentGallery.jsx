@@ -114,6 +114,9 @@ export function OrnamentDetail({ ornament, onClose }) {
   const italian = lang === "it";
   const listing = ornament.sale?.url;
   const subject = `${ornament.name} · Urania’s Mirror`;
+  const buyLabel = ornament.sale?.bundleOnly
+    ? (italian ? "Acquista in coppia su Etsy" : "Buy as a pair on Etsy")
+    : (italian ? "Acquista su Etsy" : "Buy on Etsy");
 
   useEffect(() => {
     const element = dialog.current;
@@ -154,7 +157,7 @@ export function OrnamentDetail({ ornament, onClose }) {
           <span className="ornament-sold">Sold out</span>
         ) : listing ? (
           <a className="ornament-buy" href={listing} target="_blank" rel="noopener noreferrer">
-            {italian ? "Acquista su Etsy" : "Buy on Etsy"}
+            {buyLabel}
           </a>
         ) : (
           <a className="ornament-buy" href={mailtoLink(subject)}>

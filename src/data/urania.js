@@ -12,6 +12,8 @@ export const uraniaStory = {
   }
 };
 
+const etsyListing = (id) => "https://santasaraceramic.etsy.com/listing/" + id;
+
 export const uraniaScene = {
   id: "urania-mirror",
   type: "ornamentGallery",
@@ -28,6 +30,7 @@ export const uraniaScene = {
       photo: "/images/urania/ariete.webp",
       x: 6.63, y: 56.202, width: 6.087, height: 10.429,
       plate: 16,
+      sale: { url: etsyListing(4630624553) },
     },
     {
       id: "orione",
@@ -35,6 +38,7 @@ export const uraniaScene = {
       photo: "/images/urania/orione.webp",
       x: 11.413, y: 41.524, width: 6.087, height: 10.429,
       plate: 29,
+      sale: { url: etsyListing(4630624553), bundleOnly: true },
     },
     {
       id: "acquario",
@@ -42,6 +46,7 @@ export const uraniaScene = {
       photo: "/images/urania/acquario.webp",
       x: 19.239, y: 24.721, width: 5.652, height: 9.657,
       plate: 26,
+      sale: { url: etsyListing(4630622887) },
     },
     {
       id: "monoceros-e-canis-minor",
@@ -49,6 +54,7 @@ export const uraniaScene = {
       photo: "/images/urania/monoceros-e-canis-minor.webp",
       x: 19.891, y: 73.391, width: 6.304, height: 10.816,
       plate: 31,
+      sale: { url: etsyListing(4630622887), bundleOnly: true },
     },
     {
       id: "perseo",
@@ -56,6 +62,7 @@ export const uraniaScene = {
       photo: "/images/urania/perseo.webp",
       x: 23.913, y: 54.657, width: 5.87, height: 10.043,
       plate: 6,
+      sale: { url: etsyListing(4630639142) },
     },
     {
       id: "cassiopea",
@@ -63,6 +70,7 @@ export const uraniaScene = {
       photo: "/images/urania/cassiopea.webp",
       x: 31.304, y: 41.138, width: 5.435, height: 9.27,
       plate: 3,
+      sale: { url: etsyListing(4630639142), bundleOnly: true },
     },
     {
       id: "cancro",
@@ -70,6 +78,7 @@ export const uraniaScene = {
       photo: "/images/urania/cancro.webp",
       x: 31.413, y: 69.721, width: 5.217, height: 9.27,
       plate: 19,
+      sale: { url: etsyListing(4630637918) },
     },
     {
       id: "ercole",
@@ -77,6 +86,7 @@ export const uraniaScene = {
       photo: "/images/urania/ercole.webp",
       x: 36.957, y: 82.855, width: 6.304, height: 10.816,
       plate: 11,
+      sale: { url: etsyListing(4630637918), bundleOnly: true },
     },
     {
       id: "toro",
@@ -84,6 +94,7 @@ export const uraniaScene = {
       photo: "/images/urania/toro.webp",
       x: 42.065, y: 28.777, width: 6.087, height: 10.429,
       plate: 17,
+      sale: { url: etsyListing(4630627399) },
     },
     {
       id: "auriga",
@@ -91,6 +102,7 @@ export const uraniaScene = {
       photo: "/images/urania/auriga.webp",
       x: 42.935, y: 61.03, width: 6.087, height: 10.429,
       plate: 7,
+      sale: { url: etsyListing(4630627399), bundleOnly: true },
     },
     {
       id: "cefeo",
@@ -98,6 +110,7 @@ export const uraniaScene = {
       photo: "/images/urania/cefeo.webp",
       x: 49.457, y: 73.777, width: 5.435, height: 9.657,
       plate: 4,
+      sale: { url: etsyListing(4644273779), bundleOnly: true },
     },
     {
       id: "gemelli",
@@ -105,6 +118,7 @@ export const uraniaScene = {
       photo: "/images/urania/gemelli.webp",
       x: 52.609, y: 20.858, width: 5.87, height: 10.429,
       plate: 18,
+      sale: { sold: true },
     },
     {
       id: "andromeda",
@@ -112,6 +126,7 @@ export const uraniaScene = {
       photo: "/images/urania/andromeda.webp",
       x: 54.348, y: 51.374, width: 5.435, height: 9.657,
       plate: 5,
+      sale: { url: etsyListing(4630628573) },
     },
     {
       id: "vergine",
@@ -119,6 +134,7 @@ export const uraniaScene = {
       photo: "/images/urania/vergine.webp",
       x: 60.761, y: 35.73, width: 6.087, height: 10.816,
       plate: 21,
+      sale: { url: etsyListing(4630626071) },
     },
     {
       id: "canis-major-e-lepus",
@@ -126,6 +142,7 @@ export const uraniaScene = {
       photo: "/images/urania/canis-major-e-lepus.webp",
       x: 65.87, y: 60.644, width: 6.304, height: 11.202,
       plate: 30,
+      sale: { url: etsyListing(4630626071), bundleOnly: true },
     },
     {
       id: "aquila-e-antinoo",
@@ -133,6 +150,7 @@ export const uraniaScene = {
       photo: "/images/urania/aquila-e-antinoo.webp",
       x: 70, y: 29.356, width: 5, height: 8.498,
       plate: 13,
+      sale: { url: etsyListing(4644273247), bundleOnly: true },
     },
     {
       id: "sagittario",
@@ -140,6 +158,7 @@ export const uraniaScene = {
       photo: "/images/urania/sagittario.webp",
       x: 75.652, y: 45.773, width: 6.087, height: 10.429,
       plate: 24,
+      sale: { sold: true },
     },
     {
       id: "drago",
@@ -147,6 +166,7 @@ export const uraniaScene = {
       photo: "/images/urania/drago.webp",
       x: 82.935, y: 34.571, width: 5, height: 8.498,
       plate: 1,
+      sale: { url: etsyListing(4630628573) },
     },
     {
       id: "scorpione",
@@ -154,6 +174,7 @@ export const uraniaScene = {
       photo: "/images/urania/scorpione.webp",
       x: 86.739, y: 62.189, width: 5.217, height: 8.498,
       plate: 23,
+      sale: { url: etsyListing(4644273247) },
     },
     {
       id: "capricorno",
@@ -161,6 +182,7 @@ export const uraniaScene = {
       photo: "/images/urania/capricorno.webp",
       x: 90.761, y: 49.442, width: 5.87, height: 10.043,
       plate: 25,
+      sale: { url: etsyListing(4644273779) },
     },
   ],
 };
