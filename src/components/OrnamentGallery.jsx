@@ -55,7 +55,7 @@ export function OrnamentGallery({ scene, onOpen, mobile }) {
       <div aria-hidden className="ornament-backdrop" style={{ backgroundImage: `url(${image})` }} />
       <div
         ref={panorama}
-        className={`ornament-panorama${scene.purchaseLinks ? " ornament-panorama-fit" : ""}`}
+        className={`ornament-panorama${scene.fitImage ? " ornament-panorama-fit" : ""}`}
         tabIndex={0}
         role="region"
         aria-label={scene.title}
@@ -74,41 +74,23 @@ export function OrnamentGallery({ scene, onOpen, mobile }) {
             draggable={false}
             onLoad={() => setImageReady(true)}
           />
-          {ornaments.map((ornament, index) => {
-            const position = {
-              left: `${ornament.x}%`,
-              top: `${ornament.y}%`,
-              width: `${ornament.width}%`,
-              height: `${ornament.height}%`,
-            };
-            const listing = scene.purchaseLinks && !ornament.sale?.sold && ornament.sale?.url;
-            if (listing) {
-              return (
-                <a
-                  key={ornament.id}
-                  className="ornament-spot"
-                  style={position}
-                  href={imageReady ? listing : undefined}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  draggable={false}
-                  aria-label={`${italian ? "Acquista" : "Buy"} ${ornament.name}`}
-                />
-              );
-            }
-            return (
-              <button
-                key={ornament.id}
-                type="button"
-                className="ornament-spot"
-                style={position}
-                disabled={!imageReady}
-                aria-haspopup="dialog"
-                aria-label={`${t.ui.openProductCard} ${ornament.name}`}
-                onClick={(event) => onOpen(index, event.currentTarget)}
-              />
-            );
-          })}
+          {ornaments.map((ornament) => (
+            <button
+              key={ornament.id}
+              type="button"
+              className="ornament-spot"
+              style={{
+                left: `${ornament.x}%`,
+                top: `${ornament.y}%`,
+                width: `${ornament.width}%`,
+                height: `${ornament.height}%`,
+              }}
+              disabled={!imageReady}
+              aria-haspopup="dialog"
+              aria-label={`${t.ui.openProductCard} ${ornament.name}`}
+              onClick={(event) => onOpen(ornament, event.currentTarget)}
+            />
+          ))}
         </div>
       </div>
       {!(edges.left && edges.right) && (

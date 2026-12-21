@@ -197,7 +197,7 @@ function branchOrnaments(positions) {
 export const uraniaBranchScene = {
   id: "urania-mirror-ramo",
   type: "ornamentGallery",
-  purchaseLinks: true,
+  fitImage: true,
   title: "Urania’s Mirror · Il ramo",
   image: "/images/scenes/urania-mirror-ramo.webp",
   imageMobile: "/images/scenes/urania-mirror-ramo-mobile.webp",

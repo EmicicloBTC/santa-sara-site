@@ -64,9 +64,9 @@ export default function Landing() {
     syncProductInUrl(null, lang);
   }, [lang]);
 
-  function showOrnament(index, button) {
+  function showOrnament(ornament, button) {
     ornamentTrigger.current = button;
-    setOpenOrnament(index);
+    setOpenOrnament(ornament);
     setAutoAdvance(false);
   }
 
@@ -114,9 +114,9 @@ export default function Landing() {
         onOpenProduct={handleOpenProduct}
       />
       <ProductModal product={openProduct} onClose={closeProduct} />
-      {openOrnament !== null && scene.ornaments && (
+      {openOrnament !== null && (
         <OrnamentDetail
-          ornament={scene.ornaments[openOrnament]}
+          ornament={openOrnament}
           onClose={closeOrnament}
         />
       )}

@@ -39,7 +39,7 @@ import { uraniaBranchScene, uraniaScene } from "./urania.js";
  *   Indice foto prodotto (1-based). Default 1.
  * @property {number} [width] Larghezza della fotografia panoramica.
  * @property {number} [height] Altezza della fotografia panoramica.
- * @property {boolean} [purchaseLinks] Apre l’annuncio al clic e adatta tutta la fotografia allo schermo.
+ * @property {boolean} [fitImage] Adatta tutta la fotografia allo schermo.
  * @property {{ id: string, name: string, photo: string, x: number, y: number, width: number, height: number, plate: number, sale?: { url?: string, sold?: boolean } }[]} [ornaments]
  *   Sfere cliccabili della vetrina, con dimensioni e posizione in percentuale sulla fotografia.
  * @property {{ width: number, height: number, ornaments: Scene["ornaments"] }} [portrait] Misure e posizioni della vetrina verticale.
